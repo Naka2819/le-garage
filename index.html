@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Garage — Créations faites main</title>
+<meta name="description" content="Miroirs en corde, macramé, cadres peints et petites pièces en argile. Fait main à Angre (Honnelles). Retrait ou livraison locale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1b19;--muted:#8b857e;--line:#e8e4df;--bg:#fff;--soft:#f5f3f0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Jost",Helvetica,Arial,sans-serif;font-weight:300;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.7;letter-spacing:.01em}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+section{scroll-margin-top:80px}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
+nav{display:flex;gap:28px;font-size:13px;text-transform:uppercase;letter-spacing:.12em}
+nav a{text-decoration:none}
+nav a:hover{color:var(--muted)}
+.logo{font-weight:400;font-size:20px;letter-spacing:.32em;text-transform:uppercase;text-decoration:none;text-align:center}
+.cart-link{justify-self:end;font-size:13px;text-transform:uppercase;letter-spacing:.12em}
+
+/* intro */
+.intro{text-align:center;padding:88px 0 64px}
+.intro p.small{font-size:12px;text-transform:uppercase;letter-spacing:.2em;color:var(--muted);margin-bottom:18px}
+.intro h1{font-weight:300;font-size:clamp(28px,4vw,42px);line-height:1.3;max-width:720px;margin:0 auto}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover}
+
+/* boutique */
+.shop{padding:96px 0 40px}
+.shop-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:16px;margin-bottom:40px}
+h2{font-weight:400;font-size:13px;text-transform:uppercase;letter-spacing:.2em}
+.cats{display:flex;flex-wrap:wrap;gap:22px;font-size:14px}
+.cats button{color:var(--muted);padding-bottom:2px;border-bottom:1px solid transparent}
+.cats button.on{color:var(--ink);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:48px 24px}
+.item{cursor:pointer}
+.item .ph{aspect-ratio:1/1;background:var(--soft);overflow:hidden}
+.item .ph img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.item:hover .ph img{opacity:.85}
+.item .ph.none{display:grid;place-items:center;color:var(--muted);font-size:13px}
+.item h3{font-weight:400;font-size:15px;margin-top:14px}
+.item .meta{color:var(--muted);font-size:14px}
+.item .sold{text-decoration:line-through}
+
+/* à propos */
+.about{padding:96px 0;border-top:1px solid var(--line);margin-top:80px}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.about h2{margin-bottom:24px}
+.about p{font-size:17px;margin-bottom:16px;max-width:460px}
+
+/* infos */
+.infos{padding:80px 0 96px;border-top:1px solid var(--line)}
+.infos h2{margin-bottom:40px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.cols h3{font-weight:400;font-size:16px;margin-bottom:10px}
+.cols p{color:var(--muted)}
+.zones{margin-top:10px;color:var(--muted);font-size:14px}
+.zones div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}
+
+footer{border-top:1px solid var(--line);padding:32px 0;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* fiche produit */
+.overlay{position:fixed;inset:0;background:rgba(29,27,25,.35);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.on{opacity:1;pointer-events:auto}
+.modal{position:fixed;z-index:50;left:50%;top:50%;transform:translate(-50%,-48%);width:min(960px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;background:#fff;display:grid;grid-template-columns:1.1fr 1fr;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.modal .ph{background:var(--soft);min-height:100%}
+.modal .ph img{width:100%;height:100%;object-fit:cover}
+.modal .info{padding:48px 40px;display:flex;flex-direction:column;gap:18px}
+.modal h3{font-weight:400;font-size:24px;line-height:1.3}
+.modal .price{font-size:18px}
+.modal .desc{color:var(--muted)}
+.close{position:absolute;top:14px;right:18px;font-size:24px;line-height:1;z-index:2}
+.field label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:8px}
+select,input,textarea{width:100%;font:inherit;font-weight:300;color:var(--ink);border:1px solid var(--line);border-radius:0;padding:12px 14px;background:#fff;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
+.btn{display:block;width:100%;background:var(--ink);color:#fff;text-transform:uppercase;letter-spacing:.16em;font-size:13px;padding:16px;text-align:center}
+.btn:hover{background:#3a3633}
+.btn[disabled]{background:#c9c4be;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.hint{font-size:13px;color:var(--muted)}
+
+/* panier */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;z-index:50;transform:translateX(100%);transition:transform .3s ease;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:24px 28px;border-bottom:1px solid var(--line)}
+.drawer-body{flex:1;overflow:auto;padding:8px 28px 28px}
+.drawer-foot{padding:20px 28px 28px;border-top:1px solid var(--line)}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.line img,.line .noimg{width:64px;height:64px;object-fit:cover;background:var(--soft)}
+.line .t{font-size:14px;line-height:1.5}
+.line .t small{display:block;color:var(--muted);font-size:13px}
+.line .r{text-align:right;font-size:14px}
+.qty{display:inline-flex;align-items:center;gap:10px;margin-top:6px;font-size:13px}
+.qty button{width:22px;height:22px;border:1px solid var(--line);line-height:1}
+.rm{font-size:12px;color:var(--muted);text-decoration:underline;margin-top:6px}
+.sum div{display:flex;justify-content:space-between;font-size:14px;padding:3px 0}
+.sum .total{font-size:16px;font-weight:400;padding-top:10px}
+.empty{color:var(--muted);padding:32px 0}
+form .field{margin-top:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);padding:12px 14px;margin-top:8px;cursor:pointer;font-size:14px}
+.field label.choice{text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink);margin-bottom:0}
+.choice small{text-transform:none;letter-spacing:0}
+.choice input{width:auto;margin-top:5px;appearance:auto}
+.choice small{display:block;color:var(--muted)}
+.back{font-size:13px;text-decoration:underline;color:var(--muted);margin:18px 0 4px}
+.msg{font-size:14px;margin-top:14px;display:none}
+.msg.on{display:block}
+.msg.err{color:#9b3b2a}
+.hide{display:none!important}
+
+@media (max-width:960px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .about .wrap{grid-template-columns:1fr;gap:40px}
+}
+@media (max-width:720px){
+  .wrap{padding:0 20px}
+  header .wrap{grid-template-columns:auto 1fr auto;height:64px}
+  nav{display:none}
+  .logo{text-align:left;font-size:17px;letter-spacing:.24em}
+  .grid{grid-template-columns:repeat(2,1fr);gap:32px 14px}
+  .strip{grid-template-columns:1fr 1fr}.strip img:nth-child(3){display:none}
+  .cols{grid-template-columns:1fr;gap:32px}
+  .modal{grid-template-columns:1fr}
+  .modal .info{padding:28px 22px}
+  .intro{padding:56px 0 44px}
+  .shop,.about{padding-top:64px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav><a href="#boutique">Boutique</a><a href="#apropos">À propos</a><a href="#infos">Infos pratiques</a></nav>
+    <a class="logo" href="#">Le Garage</a>
+    <button class="cart-link" id="openCart">Panier (<span id="count">0</span>)</button>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <p class="small">Fait main à Angre, Belgique</p>
+    <h1>Miroirs en corde, macramé, cadres peints et petites pièces en argile.</h1>
+  </div>
+</section>
+
+<div class="strip">
+  <img src="img/miroir-perles.jpg" alt="Miroir en corde et perles de bois">
+  <img src="img/arbre-de-vie.jpg" alt="Arbre de vie en macramé">
+  <img src="img/miroir-fleur.jpg" alt="Miroir fleur en macramé">
+</div>
+
+<section class="shop" id="boutique">
+  <div class="wrap">
+    <div class="shop-head">
+      <h2>Boutique</h2>
+      <div class="cats" id="cats"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="about" id="apropos">
+  <div class="wrap">
+    <img src="img/miroir-wow.jpg" alt="Grand miroir en corde tressée">
+    <div>
+      <h2>À propos</h2>
+      <p>Chaque pièce est imaginée et réalisée à la main, à la maison, à Angre.</p>
+      <p>Cordes, jute, coton, perles de bois, argile et peinture : la plupart des créations n'existent qu'en un seul exemplaire.</p>
+      <p class="hint">Le Garage</p>
+    </div>
+  </div>
+</section>
+
+<section class="infos" id="infos">
+  <div class="wrap">
+    <h2>Infos pratiques</h2>
+    <div class="cols">
+      <div>
+        <h3>Commander</h3>
+        <p>Ajoutez vos articles au panier et envoyez votre commande. Vous êtes recontacté rapidement pour la confirmer. Commandes jusqu'au 22 décembre.</p>
+      </div>
+      <div>
+        <h3>Retrait ou livraison</h3>
+        <p>Retrait gratuit à Angre, sur rendez-vous. Livraison à domicile dans la région :</p>
+        <div class="zones" id="zonesList"></div>
+      </div>
+      <div>
+        <h3>Paiement</h3>
+        <p>En espèces au retrait ou à la livraison, par virement ou par Payconiq. Rien n'est payé en ligne.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>Le Garage — Angre (Honnelles)</span><a href="mailto:mertensfred2830@gmail.com">mertensfred2830@gmail.com</a></div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- fiche produit -->
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <button class="close" data-close aria-label="Fermer">×</button>
+  <div class="ph"><img id="mImg" alt=""></div>
+  <div class="info">
+    <h3 id="mName"></h3>
+    <div class="price" id="mPrice"></div>
+    <p class="desc" id="mDesc"></p>
+    <div class="field" id="mVarWrap"><label for="mVar">Modèle</label><select id="mVar"></select></div>
+    <p class="hint" id="mNote"></p>
+    <button class="btn" id="mAdd">Ajouter au panier</button>
+  </div>
+</div>
+
+<!-- panier -->
+<aside class="drawer" id="drawer" aria-label="Panier">
+  <div class="drawer-head"><h2>Panier</h2><button class="close" style="position:static" data-close aria-label="Fermer">×</button></div>
+  <div class="drawer-body">
+    <div id="step1">
+      <div id="lines"></div>
+    </div>
+    <form id="form" class="hide" novalidate>
+      <button type="button" class="back" id="back">← Retour au panier</button>
+      <div class="field"><label for="nom">Nom et prénom</label><input id="nom" name="nom" autocomplete="name"></div>
+      <div class="two">
+        <div class="field"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email"></div>
+      </div>
+      <div class="field"><label>Retrait ou livraison</label>
+        <label class="choice"><input type="radio" name="mode" value="retrait" checked><span>Retrait à Angre — gratuit<small>Adresse et horaire communiqués à la confirmation.</small></span></label>
+        <label class="choice"><input type="radio" name="mode" value="livraison"><span>Livraison à domicile</span></label>
+      </div>
+      <div id="delivery" class="hide">
+        <div class="field"><label for="zone">Commune</label><select id="zone" name="zone"></select></div>
+        <div class="field"><label for="adresse">Adresse</label><input id="adresse" name="adresse" autocomplete="street-address" placeholder="Rue, numéro, code postal"></div>
+      </div>
+      <div class="field"><label for="paiement">Paiement</label>
+        <select id="paiement" name="paiement"><option>Espèces au retrait / à la livraison</option><option>Virement bancaire</option><option>Payconiq</option></select>
+      </div>
+      <div class="field"><label for="message">Message (facultatif)</label><textarea id="message" name="message" rows="3" placeholder="Personnalisation, question, disponibilités…"></textarea></div>
+      <input type="text" name="_honey" class="hide" tabindex="-1" autocomplete="off">
+    </form>
+    <div class="msg" id="msg"></div>
+  </div>
+  <div class="drawer-foot" id="foot">
+    <div class="sum" id="sum"></div>
+    <button class="btn" id="next" style="margin-top:16px">Commander</button>
+    <p class="hint" style="margin-top:10px;text-align:center" id="footNote">Paiement au retrait, à la livraison ou par virement.</p>
+  </div>
+</aside>
+
+<script>
+/* ===== À MODIFIER FACILEMENT ===== */
+const EMAIL = "mertensfred2830@gmail.com";
+const DATE_LIMITE = new Date("2026-12-22T23:59:59+01:00");
+const ZONES = [
+  {nom:"Honnelles", prix:0},
+  {nom:"Quiévrain, Dour, Quévy", prix:3},
+  {nom:"Boussu, Colfontaine, Frameries, Hensies", prix:5},
+  {nom:"Mons, Saint-Ghislain", prix:7}
+];
+/* unique:true = un seul exemplaire · variantes = modèles au choix · multi:true = plusieurs exemplaires possibles */
+const PRODUITS = [
+  {id:"miroir-perles", cat:"Miroirs", nom:"Miroir bohème, perles et plumes", desc:"Cordes naturelles, perles en bois et trois plumes en macramé.", prix:45, unique:true, img:"img/miroir-perles.jpg"},
+  {id:"miroir-fleur", cat:"Miroirs", nom:"Miroir fleur, vert sauge", desc:"Pétales en macramé vert sauge, couronne en jute et perles en bois.", prix:45, unique:true, img:"img/miroir-fleur.jpg"},
+  {id:"miroir-rose", cat:"Miroirs", nom:"Miroir, mon beau miroir", desc:"Cordes tressées rose et écru, deux cœurs, inscription peinte.", prix:35, unique:true, img:"img/miroir-rose.jpg"},
+  {id:"miroir-wow", cat:"Miroirs", nom:"Grand miroir tressé", desc:"Cadre rectangulaire en cordes et tresses naturelles.", prix:50, unique:true, img:"img/miroir-wow.jpg"},
+  {id:"arbre-de-vie", cat:"Déco murale", nom:"Arbre de vie", desc:"Cercle en bois, feuillage en macramé vert sauge, franges écrues.", prix:30, unique:true, img:"img/arbre-de-vie.jpg"},
+  {id:"cadres-anges", cat:"Cadres", nom:"Cadre photo ange", desc:"Cadre rond en corde tressée et petit ange en macramé.", prix:20, variantes:["Ange n°1","Ange n°2"], img:"img/cadres-anges.jpg"},
+  {id:"cadre-klimt", cat:"Cadres", nom:"Cadre peint, Le Baiser", desc:"Cadre-boîte peint à la main, d'après Klimt.", prix:30, unique:true, img:"img/cadre-klimt.jpg"},
+  {id:"petits-cadres", cat:"Cadres", nom:"Petit cadre-vitrine", desc:"Décor peint à la main et figurines en bois peintes.", prix:25, variantes:["Noir et blanc","Maison et ballons","You've got a friend"], img:"img/petits-cadres.jpg"},
+  {id:"cadre-plage", cat:"Cadres", nom:"Cadre-vitrine, plage", desc:"Décor tropical à l'aquarelle, trois figurines peintes, emplacement photo.", prix:45, unique:true, img:"img/cadre-plage.jpg"},
+  {id:"cadre-magie", cat:"Cadres", nom:"Cadre-vitrine, école de magie", desc:"Décor dessiné et peint à la main, quatre figurines, emplacement photo.", prix:55, unique:true, img:"img/cadre-magie.jpg"},
+  {id:"cadre-wonderland", cat:"Cadres", nom:"Cadre-vitrine, pays des merveilles", desc:"Décor en relief, horloge, roses et figurines peintes, emplacement photo.", prix:55, unique:true, img:"img/cadre-wonderland.jpg"},
+  {id:"toiles", cat:"Peintures", nom:"Toile peinte", desc:"Acrylique sur petite toile. À l'unité ou en duo.", prix:25, variantes:["Toile de gauche","Toile de droite","Les deux"], prixVariantes:{"Les deux":45}, img:"img/toiles.jpg"},
+  {id:"marque-pages", cat:"Petits cadeaux", nom:"Marque-page en bois", desc:"Peint à la main, pompon et prénom en perles.", prix:8, multi:true, variantes:["Petit rat cuisinier","Personnage bleu","Souris en rouge","Ourson"], img:"img/marque-pages.jpg"},
+  {id:"trousse", cat:"Petits cadeaux", nom:"Trousse personnalisée", desc:"Personnalisée au prénom ou au motif de votre choix. Précisez-le dans le message de commande.", prix:15, multi:true, img:null},
+  {id:"coupelles-the", cat:"Cuisine", nom:"Coupelle à thé", desc:"Argile peinte à la main, pour poser le sachet de thé.", prix:6, duo:10, multi:true, variantes:["Thé-rrible !","Thé belle","Beau-thé","Thé parfaite","Thé canon !","Thé où ?"], img:"img/coupelles-the.jpg"},
+  {id:"depose-cuillere", cat:"Cuisine", nom:"Dépose-cuillère", desc:"Argile peinte : œuf au plat ou torchon.", prix:6, multi:true, variantes:["Œuf au plat","Torchon"], img:"img/depose-cuillere.jpg"},
+  {id:"separateur-oeuf", cat:"Cuisine", nom:"Séparateur d'œuf", desc:"Argile peinte, en forme de fleur.", prix:4, multi:true, variantes:["Fleur blanche, abeille","Fleur rose, coccinelle"], img:"img/separateur-oeuf.jpg"}
+];
+/* ================================= */
+
+const $=id=>document.getElementById(id);
+const eur=n=>(Number.isInteger(n)?n:n.toFixed(2).replace(".",","))+" €";
+const ferme=new Date()>DATE_LIMITE;
+const P=id=>PRODUITS.find(p=>p.id===id);
+let panier=[];try{panier=JSON.parse(localStorage.getItem("panier")||"[]").filter(l=>P(l.id))}catch(e){}
+const save=()=>{try{localStorage.setItem("panier",JSON.stringify(panier))}catch(e){}};
+const inCart=(id,v)=>panier.some(l=>l.id===id&&l.v===(v||""));
+const dispo=p=>p.variantes?p.variantes.filter(v=>p.multi||!inCart(p.id,v)):(p.multi||!inCart(p.id)?[""]:[]);
+
+/* catégories */
+const cats=["Tout",...new Set(PRODUITS.map(p=>p.cat))];let cat="Tout";
+function drawCats(){$("cats").innerHTML=cats.map(c=>`<button class="${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("")}
+$("cats").onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;drawCats();drawGrid()}};
+
+function drawGrid(){
+  $("grid").innerHTML=PRODUITS.filter(p=>cat==="Tout"||p.cat===cat).map(p=>{
+    const gone=!dispo(p).length;
+    const meta=gone?`<span class="sold">${eur(p.prix)}</span> · dans votre panier`:`${p.variantes&&!p.unique?"à partir de ":""}${eur(p.prix)}${p.unique?" · pièce unique":""}`;
+    return `<div class="item" data-id="${p.id}">
+      ${p.img?`<div class="ph"><img loading="lazy" src="${p.img}" alt="${p.nom}"></div>`:`<div class="ph none">Photo à venir</div>`}
+      <h3>${p.nom}</h3><div class="meta">${meta}</div></div>`;
+  }).join("");
+}
+$("grid").onclick=e=>{const it=e.target.closest(".item");if(it)openModal(it.dataset.id)};
+
+/* fiche produit */
+let current=null;
+function openModal(id){
+  const p=P(id);current=p;
+  $("mImg").src=p.img||"";$("mImg").alt=p.nom;$("mImg").parentElement.classList.toggle("hide",!p.img);
+  $("mName").textContent=p.nom;
+  $("mPrice").textContent=eur(p.prix)+(p.duo?` · ${eur(p.duo)} les deux`:"")+(p.prixVariantes?` · ${eur(Object.values(p.prixVariantes)[0])} les deux`:"");
+  $("mDesc").textContent=p.desc;
+  const d=dispo(p);
+  $("mVarWrap").classList.toggle("hide",!p.variantes);
+  if(p.variantes)$("mVar").innerHTML=d.map(v=>`<option>${v}</option>`).join("");
+  $("mNote").textContent=p.unique?"Pièce unique.":(p.variantes&&!p.multi?"Chaque modèle existe en un seul exemplaire.":"");
+  const b=$("mAdd");b.disabled=ferme||!d.length;b.textContent=ferme?"Commandes clôturées":d.length?"Ajouter au panier":"Déjà dans votre panier";
+  show("modal");
+}
+$("mAdd").onclick=()=>{
+  const p=current,v=p.variantes?$("mVar").value:"";
+  const ex=panier.find(l=>l.id===p.id&&l.v===v);
+  if(ex){if(p.multi)ex.q++}else panier.push({id:p.id,v,q:1});
+  save();drawGrid();drawCart();hideAll();openCart();
+};
+
+/* panier */
+function ligne(l){const p=P(l.id);return (p.prixVariantes&&p.prixVariantes[l.v]||p.prix)*l.q}
+function sousTotal(){
+  let t=0,c=0;panier.forEach(l=>{if(l.id==="coupelles-the")c+=l.q;else t+=ligne(l)});
+  const p=P("coupelles-the");return t+Math.floor(c/2)*p.duo+(c%2)*p.prix;
+}
+const form=$("form");
+const livraison=()=>form.mode.value==="livraison";
+function frais(){if(!livraison())return 0;const z=ZONES[+$("zone").value];return z?z.prix:0}
+let step=1;
+function drawCart(){
+  $("count").textContent=panier.reduce((a,l)=>a+l.q,0);
+  if(!panier.length){
+    $("lines").innerHTML=`<p class="empty">Votre panier est vide.</p>`;$("foot").classList.add("hide");
+    if(step===2)setStep(1);return;
+  }
+  $("foot").classList.remove("hide");
+  $("lines").innerHTML=panier.map((l,i)=>{const p=P(l.id);return `<div class="line">
+    ${p.img?`<img src="${p.img}" alt="">`:`<div class="noimg"></div>`}
+    <div class="t">${p.nom}${l.v?`<small>${l.v}</small>`:""}
+      ${p.multi?`<div class="qty"><button data-i="${i}" data-d="-1">−</button>${l.q}<button data-i="${i}" data-d="1">+</button></div>`:""}
+      <div><button class="rm" data-rm="${i}">Retirer</button></div></div>
+    <div class="r">${eur(ligne(l))}</div></div>`}).join("");
+  const st=sousTotal(),f=frais(),autre=livraison()&&$("zone").value==="autre";
+  const nbc=panier.filter(l=>l.id==="coupelles-the").reduce((a,l)=>a+l.q,0);
+  $("sum").innerHTML=`<div><span>Sous-total${nbc>=2?" (coupelles : 2 pour 10 €)":""}</span><span>${eur(st)}</span></div>
+    ${step===2?`<div><span>${livraison()?"Livraison":"Retrait à Angre"}</span><span>${autre?"à convenir":f?eur(f):"gratuit"}</span></div>`:""}
+    <div class="total"><span>Total</span><span>${eur(st+f)}</span></div>`;
+}
+$("lines").onclick=e=>{
+  const t=e.target;
+  if(t.dataset.rm!==undefined)panier.splice(+t.dataset.rm,1);
+  else if(t.dataset.d){const l=panier[+t.dataset.i];l.q+=+t.dataset.d;if(l.q<1)panier.splice(+t.dataset.i,1)}
+  else return;
+  save();drawCart();drawGrid();
+};
+function setStep(s){
+  step=s;$("step1").classList.toggle("hide",s===2);form.classList.toggle("hide",s===1);
+  $("next").textContent=s===1?"Commander":"Envoyer la commande";
+  $("footNote").textContent=s===1?"Paiement au retrait, à la livraison ou par virement.":"Vous serez recontacté pour confirmer la commande.";
+  $("msg").className="msg";drawCart();
+}
+$("back").onclick=()=>setStep(1);
+$("next").onclick=()=>{if(ferme)return;step===1?setStep(2):envoyer()};
+form.addEventListener("change",e=>{if(e.target.name==="mode"||e.target.id==="zone"){$("delivery").classList.toggle("hide",!livraison());drawCart()}});
+
+function msg(t,err){const m=$("msg");m.className="msg on"+(err?" err":"");m.innerHTML=t}
+async function envoyer(){
+  const f=form;
+  if(!f.nom.value.trim()||!f.tel.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value))return msg("Merci d'indiquer votre nom, votre téléphone et un e-mail valide.",1);
+  if(livraison()&&!f.adresse.value.trim())return msg("Merci d'indiquer l'adresse de livraison.",1);
+  if(f._honey.value)return;
+  const zv=$("zone").value,autre=zv==="autre",st=sousTotal(),fl=frais();
+  const data={
+    _subject:`Nouvelle commande — ${f.nom.value.trim()}`,_template:"table",_captcha:"false",_replyto:f.email.value.trim(),
+    "Nom":f.nom.value.trim(),"Téléphone":f.tel.value.trim(),"E-mail":f.email.value.trim(),
+    "Articles":panier.map(l=>`${l.q} × ${P(l.id).nom}${l.v?" ("+l.v+")":""} — ${eur(ligne(l))}`).join("\n"),
+    "Sous-total":eur(st),
+    "Mode":livraison()?"Livraison":"Retrait à Angre",
+    "Commune":livraison()?(autre?"Autre (à convenir)":ZONES[+zv].nom):"-",
+    "Adresse":livraison()?f.adresse.value.trim():"-",
+    "Livraison":livraison()?(autre?"à convenir":eur(fl)):"0 €",
+    "Total":eur(st+fl)+(autre?" + livraison à convenir":""),
+    "Paiement":f.paiement.value,"Message":f.message.value.trim()||"-",
+    _autoresponse:"Merci pour votre commande. Nous l'avons bien reçue et nous vous recontactons très vite pour la confirmer. — Le Garage"
+  };
+  const b=$("next");b.disabled=true;b.textContent="Envoi…";
+  try{
+    const r=await fetch("https://formsubmit.co/ajax/"+EMAIL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)==="false")throw 0;
+    panier=[];save();form.reset();$("delivery").classList.add("hide");setStep(1);drawGrid();
+    $("lines").innerHTML=`<p class="empty" style="color:var(--ink)">Merci, votre commande est envoyée.<br><span class="hint">Un e-mail de confirmation vient de partir, et vous serez recontacté rapidement pour le retrait ou la livraison.</span></p>`;
+  }catch(e){
+    const body=encodeURIComponent(Object.entries(data).filter(([k])=>k[0]!=="_").map(([k,v])=>k+" : "+v).join("\n"));
+    msg(`L'envoi n'a pas abouti. <a href="mailto:${EMAIL}?subject=${encodeURIComponent(data._subject)}&body=${body}">Envoyer la commande par e-mail</a>.`,1);
+  }finally{b.disabled=false;if(step===2)b.textContent="Envoyer la commande"}
+}
+
+/* ouverture / fermeture */
+function show(id){$(id).classList.add("on");$("overlay").classList.add("on");document.body.style.overflow="hidden"}
+function hideAll(){["modal","drawer","overlay"].forEach(i=>$(i).classList.remove("on"));document.body.style.overflow=""}
+function openCart(){drawCart();show("drawer")}
+$("openCart").onclick=openCart;
+$("overlay").onclick=hideAll;
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=hideAll);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")hideAll()});
+
+/* init */
+$("zone").innerHTML=ZONES.map((z,i)=>`<option value="${i}">${z.nom} — ${z.prix?eur(z.prix):"gratuit"}</option>`).join("")+`<option value="autre">Autre commune — à convenir</option>`;
+$("zonesList").innerHTML=ZONES.map(z=>`<div><span>${z.nom}</span><span>${z.prix?eur(z.prix):"gratuit"}</span></div>`).join("");
+if(ferme)$("footNote").textContent="Les commandes sont clôturées.";
+drawCats();drawGrid();drawCart();
+</script>
+</body>
+</html>
